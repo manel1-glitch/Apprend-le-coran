@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coran & Tajwid — Toutes les Sourates & Phonétique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070d19;
+      --bg-card: rgba(17, 27, 46, 0.88);
+      --bg-card-soft: rgba(26, 40, 66, 0.72);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.22);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --sky: #38bdf8;
+      --border: rgba(226, 232, 240, 0.11);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(234, 179, 8, 0.1), transparent 40%),
+        linear-gradient(180deg, #050913 0%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 18px 14px 36px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    header.glass-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(234, 179, 8, 0.22));
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: "Amiri", serif;
+      font-size: 1.5rem;
+      color: #fde047;
+    }
+
+    h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .pill-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, select {
+      font: inherit;
+      color: var(--text-main);
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    button:hover, select:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    button.btn-play {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #032218;
+      font-weight: 700;
+      border: none;
+      padding: 10px 18px;
+    }
+
+    button.btn-play:hover {
+      filter: brightness(1.06);
+    }
+
+    button.toggle-on {
+      border-color: rgba(234, 179, 8, 0.55);
+      background: rgba(234, 179, 8, 0.14);
+      color: #fef08a;
+    }
+
+    button.listening {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+    }
+
+    .controls-card {
+      padding: 16px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tuning-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      background: rgba(7, 13, 25, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 12px;
+    }
+
+    .tuning-box strong {
+      color: var(--text-main);
+      font-weight: 600;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .stage-card {
+      padding: 22px 20px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .verse-box {
+      background: rgba(9, 16, 31, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .verse-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .verse-badge {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .words-flow {
+      direction: rtl;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 10px;
+      align-items: flex-start;
+    }
+
+    .word-tile {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+      min-width: 62px;
+    }
+
+    .word-tile:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .stage-card.tajwid-active .word-tile[data-tajwid="true"] {
+      background: var(--gold-soft);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .word-tile.is-current {
+      background: var(--emerald-glow);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .arabic-glyph {
+      font-family: "Amiri", serif;
+      font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+      line-height: 1.75;
+      color: #f8fafc;
+    }
+
+    .word-tile.is-current .arabic-glyph {
+      color: #a7f3d0;
+    }
+
+    .phonetic-text {
+      direction: ltr;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+
+    .stage-card:not(.phonetic-active) .phonetic-text {
+      display: none;
+    }
+
+    .word-tile.is-current .phonetic-text {
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .wave-panel {
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      height: 82px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .footer-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .dot-emerald { background: var(--emerald); }
+    .dot-gold { background: var(--gold); }
+    .dot-sky { background: var(--sky); }
+
+    .loading-msg {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="glass-card">
+      <div class="brand">
+        <div class="brand-badge">۞</div>
+        <div>
+          <h1>Coran & Tajwid</h1>
+          <p class="subtitle">114 sourates · Phonétique · Prolongations Tajwid & Synchro audio</p>
+        </div>
+      </div>
+
+      <div class="pill-actions">
+        <button id="phoneticToggle" class="toggle-on" type="button">Phonétique ON</button>
+        <button id="tajwidToggle" class="toggle-on" type="button">Tajwid ON</button>
+        <button id="micBtn" type="button"><span id="micLabel">Voix</span></button>
+      </div>
+    </header>
+
+    <section class="glass-card controls-card">
+      <div class="controls-row">
+        <label for="surahSelect" style="font-size:0.88rem;color:var(--text-muted);">Sourate :</label>
+        <select id="surahSelect"></select>
+        <button id="playPauseBtn" class="btn-play" type="button">Lecture</button>
+        <button id="prevWordBtn" type="button">◀ Précédent</button>
+        <button id="nextWordBtn" type="button">Suivant ▶</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="tuning-box">
+          <label for="speedRange">Vitesse</label>
+          <input id="speedRange" type="range" min="0.6" max="1.25" step="0.05" value="1" />
+          <strong id="speedValue">1.00x</strong>
+        </div>
+
+        <div class="tuning-box">
+          <label for="offsetRange">Décalage</label>
+          <input id="offsetRange" type="range" min="-2.5" max="2.5" step="0.1" value="0" />
+          <strong id="offsetValue">0.0s</strong>
+        </div>
+      </div>
+
+      <audio id="audioEl" preload="metadata"></audio>
+    </section>
+
+    <main class="glass-card stage-card tajwid-active phonetic-active" id="quranStage">
+      <div id="versesContainer" style="display:grid;gap:14px;"></div>
+
+      <div class="wave-panel">
+        <canvas id="melodyCanvas"></canvas>
+      </div>
+
+      <div class="footer-status">
+        <span id="wordInfo">Mot actif : -</span>
+        <span id="timeInfo">00:00 / 00:00</span>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot dot-emerald"></i>Mot en cours</span>
+        <span><i class="dot dot-gold"></i>Prolongation / Tajwid détecté</span>
+        <span><i class="dot dot-sky"></i>Hauteur de ta voix (micro)</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const ALL_114_SURAHS = [
+      "Al-Fatiha", "Al-Baqarah", "Ali 'Imran", "An-Nisa", "Al-Ma'idah", "Al-An'am", "Al-A'raf", "Al-Anfal",
+      "At-Tawbah", "Yunus", "Hud", "Yusuf", "Ar-Ra'd", "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra", "Al-Kahf",
+      "Maryam", "Ta-Ha", "Al-Anbiya", "Al-Hajj", "Al-Mu'minun", "An-Nur", "Al-Furqan", "Ash-Shu'ara", "An-Naml",
+      "Al-Qasas", "Al-'Ankabut", "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab", "Saba", "Fatir", "Ya-Sin",
+      "As-Saffat", "Sad", "Az-Zumar", "Ghafir", "Fussilat", "Ash-Shura", "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah",
+      "Al-Ahqaf", "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf", "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar",
+      "Ar-Rahman", "Al-Waqi'ah", "Al-Hadid", "Al-Mujadila", "Al-Hashr", "Al-Mumtahanah", "As-Saff", "Al-Jumu'ah",
+      "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim", "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Ma'arij",
+      "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddaththir", "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba",
+      "An-Nazi'at", "'Abasa", "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq",
+      "Al-A'la", "Al-Ghashiyah", "Al-Fajr", "Al-Balad", "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh", "At-Tin",
+      "Al-'Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-'Adiyat", "Al-Qari'ah", "At-Takathur", "Al-'Asr",
+      "Al-Humazah", "Al-Fil", "Quraysh", "Al-Ma'un", "Al-Kawthar", "Al-Kafirun", "An-Nasr", "Al-Masad",
+      "Al-Ikhlas", "Al-Falaq", "An-Nas"
+    ];
+
+    const CURATED_SURAHS = {
+      1: {
+        verses: [
+          {
+            number: 1,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/001001.mp3",
+            words: [
+              { ar: "بِسْمِ", ph: "bismi" },
+              { ar: "اللَّهِ", ph: "llāhi" },
+              { ar: "الرَّحْمَٰنِ", ph: "r-raḥmāni" },
+              { ar: "الرَّحِيمِ", ph: "r-raḥīmi" }
+            ]
+          },
+          {
+            number: 2,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/001002.mp3",
+            words: [
+              { ar: "الْحَمْدُ", ph: "l-ḥamdu" },
+              { ar: "لِلَّهِ", ph: "lillāhi" },
+              { ar: "رَبِّ", ph: "rabbi" },
+              { ar: "الْعَالَمِينَ", ph: "l-ʿālamīna" }
+            ]
+          },
+          {
+            number: 5,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/001005.mp3",
+            words: [
+              { ar: "إِيَّاكَ", ph: "iyyāka" },
+              { ar: "نَعْبُدُ", ph: "naʿbudu" },
+              { ar: "وَإِيَّاكَ", ph: "wa-iyyāka" },
+              { ar: "نَسْتَعِينُ", ph: "nastaʿīnu" }
+            ]
+          }
+        ]
+      },
+      112: {
+        verses: [
+          {
+            number: 1,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/112001.mp3",
+            words: [
+              { ar: "قُلْ", ph: "qul" },
+              { ar: "هُوَ", ph: "huwa" },
+              { ar: "اللَّهُ", ph: "llāhu" },
+              { ar: "أَحَدٌ", ph: "aḥadun" }
+            ]
+          },
+          {
+            number: 2,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/112002.mp3",
+            words: [
+              { ar: "اللَّهُ", ph: "llāhu" },
+              { ar: "الصَّمَدُ", ph: "ṣ-ṣamadu" }
+            ]
+          },
+          {
+            number: 3,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/112003.mp3",
+            words: [
+              { ar: "لَمْ", ph: "lam" },
+              { ar: "يَلِدْ", ph: "yalid" },
+              { ar: "وَلَمْ", ph: "wa-lam" },
+              { ar: "يُولَدْ", ph: "yūlad" }
+            ]
+          },
+          {
+            number: 4,
+            audioUrl: "https://everyayah.com/data/Alafasy_128kbps/112004.mp3",
+            words: [
+              { ar: "وَلَمْ", ph: "wa-lam" },
+              { ar: "يَكُن", ph: "yakun" },
+              { ar: "لَّهُ", ph: "lahū" },
+              { ar: "كُفُوًا", ph: "kufuwan" },
+              { ar: "أَحَدٌ", ph: "aḥadun" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const surahCache = new Map();
+
+    const surahSelect = document.getElementById("surahSelect");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const prevWordBtn = document.getElementById("prevWordBtn");
+    const nextWordBtn = document.getElementById("nextWordBtn");
+    const phoneticToggle = document.getElementById("phoneticToggle");
+    const tajwidToggle = document.getElementById("tajwidToggle");
+    const quranStage = document.getElementById("quranStage");
+    const versesContainer = document.getElementById("versesContainer");
+    const audioEl = document.getElementById("audioEl");
+    const wordInfo = document.getElementById("wordInfo");
+    const timeInfo = document.getElementById("timeInfo");
+    const speedRange = document.getElementById("speedRange");
+    const speedValue = document.getElementById("speedValue");
+    const offsetRange = document.getElementById("offsetRange");
+    const offsetValue = document.getElementById("offsetValue");
+    const micBtn = document.getElementById("micBtn");
+    const micLabel = document.getElementById("micLabel");
+    const canvas = document.getElementById("melodyCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let currentSurahId = 1;
+    let flatWords = [];
+    let activeWordIndex = 0;
+    let isPlaying = false;
+    let manualSeekLockUntil = 0;
+
+    let micActive = false;
+    let micStream = null;
+    let audioCtx = null;
+    let analyser = null;
+    let userPitchNorm = null;
+
+    function buildEveryAyahUrl(surahNum, ayahNum) {
+      const s = String(surahNum).padStart(3, "0");
+      const a = String(ayahNum).padStart(3, "0");
+      return `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+    }
+
+    function transliterateArabicWord(arabicWord) {
+      const map = {
+        "ا": "ā", "أ": "a", "إ": "i", "آ": "ā", "ٱ": "", "ٰ": "ā",
+        "ب": "b", "ت": "t", "ث": "th", "ج": "j", "ح": "ḥ", "خ": "kh",
+        "د": "d", "ذ": "dh", "ر": "r", "ز": "z", "س": "s", "ش": "sh",
+        "ص": "ṣ", "ض": "ḍ", "ط": "ṭ", "ظ": "ẓ", "ع": "ʿ", "غ": "gh",
+        "ف": "f", "ق": "q", "ك": "k", "ل": "l", "م": "m", "ن": "n",
+        "ه": "h", "و": "ū", "ؤ": "ʾ", "ي": "ī", "ى": "ā", "ئ": "ʾ",
+        "ة": "h", "ء": "ʾ"
+      };
+      const vowels = {
+        "َ": "a", "ُ": "u", "ِ": "i",
+        "ً": "an", "ٌ": "un", "ٍ": "in",
+        "ْ": "", "ّ": ""
+      };
+
+      let out = "";
+      for (let i = 0; i < arabicWord.length; i++) {
+        const ch = arabicWord[i];
+        const next = arabicWord[i + 1];
+        if (vowels[ch] !== undefined) {
+          out += vowels[ch];
+        } else if (map[ch] !== undefined) {
+          const base = map[ch];
+          if (next === "ّ" && base) {
+            out += base + base;
+          } else {
+            out += base;
+          }
+        }
+      }
+      return out || arabicWord;
+    }
+
+    async function fetchSurahData(surahId) {
+      const num = Number(surahId);
+      if (surahCache.has(num)) {
+        return surahCache.get(num);
+      }
+
+      if (CURATED_SURAHS[num]) {
+        const curated = {
+          id: num,
+          name: `${num}. ${ALL_114_SURAHS[num - 1]}`,
+          verses: CURATED_SURAHS[num].verses
+        };
+        surahCache.set(num, curated);
+        return curated;
+      }
+
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+      if (!res.ok) throw new Error("API indisponible");
+      const json = await res.json();
+      const ayahs = json?.data?.ayahs || [];
+
+      const verses = ayahs.map((ayah) => {
+        const rawWords = String(ayah.text || "").trim().split(/\s+/).filter(Boolean);
+        return {
+          number: ayah.numberInSurah,
+          audioUrl: buildEveryAyahUrl(num, ayah.numberInSurah),
+          words: rawWords.map((ar) => ({
+            ar,
+            ph: transliterateArabicWord(ar)
+          }))
+        };
+      });
+
+      const built = {
+        id: num,
+        name: `${num}. ${ALL_114_SURAHS[num - 1]}`,
+        verses
+      };
+      surahCache.set(num, built);
+      return built;
+    }
+
+    function analyzeTajwidWeight(wordObj) {
+      const ar = wordObj.ar || "";
+      const ph = wordObj.ph || "";
+      let weight = 1.0;
+      let hasTajwid = false;
+
+      if (/[ٰٓ]/.test(ar)) {
+        weight += 1.65;
+        hasTajwid = true;
+      }
+
+      const maddLetters = ar.match(/[اوى]/g);
+      if (maddLetters) {
+        weight += maddLetters.length * 0.65;
+        hasTajwid = true;
+      }
+
+      if (/[āīūĀĪŪ]/.test(ph)) {
+        weight += 0.55;
+        hasTajwid = true;
+      }
+
+      if (/[ًٌٍّْ]/.test(ar)) {
+        weight += 0.45;
+        hasTajwid = true;
+      }
+
+      const cleanLen = ar.replace(/[^\u0621-\u064A]/g, "").length;
+      weight += Math.min(0.75, cleanLen * 0.08);
+
+      return { weight, hasTajwid };
+    }
+
+    function computeWordRatios() {
+      const totalWeight = flatWords.reduce((sum, w) => sum + w.weight, 0) || 1;
+      let cursor = 0;
+      flatWords.forEach((w) => {
+        const span = w.weight / totalWeight;
+        w.startRatio = cursor;
+        w.endRatio = cursor + span;
+        cursor += span;
+      });
+    }
+
+    function populateSurahSelect() {
+      surahSelect.innerHTML = "";
+      ALL_114_SURAHS.forEach((name, index) => {
+        const id = index + 1;
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = `${id}. ${name}`;
+        surahSelect.appendChild(opt);
+      });
+      surahSelect.value = currentSurahId;
+    }
+
+    async function loadSurah(surahId) {
+      stopPlayback();
+      currentSurahId = Number(surahId);
+      surahSelect.value = currentSurahId;
+
+      versesContainer.innerHTML = `<div class="loading-msg">Chargement de la sourate ${currentSurahId} (${ALL_114_SURAHS[currentSurahId - 1]})...</div>`;
+      flatWords = [];
+
+      try {
+        const surah = await fetchSurahData(currentSurahId);
+        versesContainer.innerHTML = "";
+
+        surah.verses.forEach((verse, vIdx) => {
+          const box = document.createElement("div");
+          box.className = "verse-box";
+
+          const header = document.createElement("div");
+          header.className = "verse-header";
+          header.innerHTML = `<span class="verse-badge">Verset ${verse.number}</span><span>${verse.words.length} mots</span>`;
+
+          const flow = document.createElement("div");
+          flow.className = "words-flow";
+
+          verse.words.forEach((wObj, wIdx) => {
+            const tile = document.createElement("div");
+            tile.className = "word-tile";
+
+            const { weight, hasTajwid } = analyzeTajwidWeight(wObj);
+            tile.dataset.tajwid = hasTajwid ? "true" : "false";
+
+            const arSpan = document.createElement("span");
+            arSpan.className = "arabic-glyph";
+            arSpan.textContent = wObj.ar;
+
+            const phSpan = document.createElement("span");
+            phSpan.className = "phonetic-text";
+            phSpan.textContent = wObj.ph;
+
+            tile.appendChild(arSpan);
+            tile.appendChild(phSpan);
+
+            const globalIdx = flatWords.length;
+            flatWords.push({
+              element: tile,
+              verseIndex: vIdx,
+              wordIndex: wIdx,
+              verseAudioUrl: verse.audioUrl,
+              ar: wObj.ar,
+              ph: wObj.ph,
+              weight,
+              hasTajwid,
+              startRatio: 0,
+              endRatio: 1
+            });
+
+            tile.addEventListener("click", () => setActiveWord(globalIdx, true));
+            flow.appendChild(tile);
+          });
+
+          box.appendChild(header);
+          box.appendChild(flow);
+          versesContainer.appendChild(box);
+        });
+
+        computeWordRatios();
+        setActiveWord(0, false);
+        if (flatWords[0] && flatWords[0].verseAudioUrl) {
+          audioEl.src = flatWords[0].verseAudioUrl;
+        }
+      } catch (err) {
+        versesContainer.innerHTML = `<div class="loading-msg">Impossible de charger la sourate pour le moment. Vérifiez la connexion réseau.</div>`;
+      }
+    }
+
+    function setActiveWord(index, seekAudio = false) {
+      if (!flatWords.length) return;
+      const clamped = Math.max(0, Math.min(flatWords.length - 1, index));
+      activeWordIndex = clamped;
+
+      flatWords.forEach((item, idx) => {
+        item.element.classList.toggle("is-current", idx === clamped);
+      });
+
+      const cur = flatWords[clamped];
+      wordInfo.textContent = `Mot ${clamped + 1}/${flatWords.length} : ${cur.ar} (${cur.ph}) · poids ${cur.weight.toFixed(2)}`;
+
+      if (seekAudio) {
+        manualSeekLockUntil = performance.now() + 350;
+        if (cur.verseAudioUrl && audioEl.src !== cur.verseAudioUrl) {
+          audioEl.src = cur.verseAudioUrl;
+        }
+        if (audioEl.duration && Number.isFinite(audioEl.duration)) {
+          audioEl.currentTime = Math.max(0, Math.min(audioEl.duration - 0.05, cur.startRatio * audioEl.duration));
+        }
+      }
+    }
+
+    function syncWordFromAudio() {
+      if (!flatWords.length) return;
+      const duration = audioEl.duration;
+      if (!duration || !Number.isFinite(duration) || duration <= 0) {
+        updateTimeLabel(audioEl.currentTime || 0, 0);
+        return;
+      }
+
+      const offset = parseFloat(offsetRange.value) || 0;
+      const effectiveTime = Math.max(0, Math.min(duration, (audioEl.currentTime || 0) + offset));
+      const ratio = effectiveTime / duration;
+
+      updateTimeLabel(effectiveTime, duration);
+
+      if (performance.now() < manualSeekLockUntil) return;
+
+      let idx = flatWords.findIndex((w) => ratio >= w.startRatio && ratio < w.endRatio);
+      if (idx === -1) idx = ratio >= 1 ? flatWords.length - 1 : 0;
+
+      if (idx !== activeWordIndex) {
+        setActiveWord(idx, false);
+      }
+    }
+
+    function updateTimeLabel(cur, dur) {
+      const fmt = (sec) => {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      };
+      timeInfo.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+    }
+
+    async function startPlayback() {
+      if (!flatWords.length) return;
+      const target = flatWords[activeWordIndex] || flatWords[0];
+      if (target.verseAudioUrl && audioEl.src !== target.verseAudioUrl) {
+        audioEl.src = target.verseAudioUrl;
+      }
+      audioEl.playbackRate = parseFloat(speedRange.value) || 1;
+      isPlaying = true;
+      playPauseBtn.textContent = "Pause";
+      try {
+        await audioEl.play();
+      } catch (err) {
+        console.warn("Lecture audio bloquée ou indisponible :", err);
+      }
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      playPauseBtn.textContent = "Lecture";
+      audioEl.pause();
+    }
+
+    async function toggleMic() {
+      if (micActive) {
+        micActive = false;
+        userPitchNorm = null;
+        micBtn.classList.remove("listening");
+        micLabel.textContent = "Voix";
+        if (micStream) {
+          micStream.getTracks().forEach((t) => t.stop());
+          micStream = null;
+        }
+        return;
+      }
+
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioCtx();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 1024;
+        source.connect(analyser);
+        micActive = true;
+        micBtn.classList.add("listening");
+        micLabel.textContent = "Écoute";
+      } catch (e) {
+        micLabel.textContent = "Refusé";
+      }
+    }
+
+    function sampleMicPitch() {
+      if (!micActive || !analyser) return;
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(data);
+      let maxVal = 0;
+      let maxIdx = 0;
+      for (let i = 2; i < data.length * 0.35; i++) {
+        if (data[i] > maxVal) {
+          maxVal = data[i];
+          maxIdx = i;
+        }
+      }
+      if (maxVal > 35) {
+        userPitchNorm = Math.min(0.95, Math.max(0.1, maxIdx / (data.length * 0.25)));
+      } else {
+        userPitchNorm = null;
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawMelodyCurve(now) {
+      sampleMicPitch();
+      if (isPlaying) syncWordFromAudio();
+
+      const w = canvas.clientWidth || 300;
+      const h = canvas.clientHeight || 82;
+      ctx.clearRect(0, 0, w, h);
+
+      const cur = flatWords[activeWordIndex];
+      const amp = cur && cur.hasTajwid ? 24 : 13;
+      const phase = (now || 0) * 0.004;
+
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 6) {
+        const normX = x / Math.max(1, w);
+        const y = h / 2 + Math.sin(normX * Math.PI * 4 - phase) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = cur && cur.hasTajwid ? "#eab308" : "#10b981";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      if (userPitchNorm !== null) {
+        const uy = h * (1 - userPitchNorm);
+        ctx.beginPath();
+        ctx.arc(w * 0.5, uy, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawMelodyCurve);
+    }
+
+    surahSelect.addEventListener("change", (e) => loadSurah(e.target.value));
+    playPauseBtn.addEventListener("click", () => (isPlaying ? stopPlayback() : startPlayback()));
+    prevWordBtn.addEventListener("click", () => setActiveWord(activeWordIndex - 1, true));
+    nextWordBtn.addEventListener("click", () => setActiveWord(activeWordIndex + 1, true));
+
+    phoneticToggle.addEventListener("click", () => {
+      const enabled = quranStage.classList.toggle("phonetic-active");
+      phoneticToggle.classList.toggle("toggle-on", enabled);
+      phoneticToggle.textContent = enabled ? "Phonétique ON" : "Phonétique OFF";
+    });
+
+    tajwidToggle.addEventListener("click", () => {
+      const enabled = quranStage.classList.toggle("tajwid-active");
+      tajwidToggle.classList.toggle("toggle-on", enabled);
+      tajwidToggle.textContent = enabled ? "Tajwid ON" : "Tajwid OFF";
+    });
+
+    speedRange.addEventListener("input", () => {
+      const val = parseFloat(speedRange.value) || 1;
+      speedValue.textContent = `${val.toFixed(2)}x`;
+      audioEl.playbackRate = val;
+    });
+
+    offsetRange.addEventListener("input", () => {
+      const val = parseFloat(offsetRange.value) || 0;
+      offsetValue.textContent = `${val >= 0 ? "+" : ""}${val.toFixed(1)}s`;
+      syncWordFromAudio();
+    });
+
+    audioEl.addEventListener("timeupdate", syncWordFromAudio);
+    audioEl.addEventListener("loadedmetadata", syncWordFromAudio);
+    audioEl.addEventListener("ended", stopPlayback);
+    micBtn.addEventListener("click", toggleMic);
+    window.addEventListener("resize", resizeCanvas);
+
+    populateSurahSelect();
+    resizeCanvas();
+    loadSurah(currentSurahId);
+    requestAnimationFrame(drawMelodyCurve);
+  </script>
+</body>
+</html>
